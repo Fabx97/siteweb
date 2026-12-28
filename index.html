@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>fabvibe</title>
-<meta name="description" content="Fab, en BUT Réseaux et Télécommunications, spécialité cloud computing, cherche un stage de 10 semaines à partir du 12 avril 2027. Projets : homelab, jeu mobile, infrastructure Docker.">
+<meta name="description" content="Fab, en BUT Réseaux et Télécommunications, spécialité cloud computing, cherche un stage de 10 semaines à partir du 12 avril 2027. Projets : homelab, jeu mobile, supervision réseau, infrastructure Docker.">
 <meta name="theme-color" content="#f4552f" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2b0b16" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="fabvibe">
@@ -223,7 +223,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
   <section id="projets" data-mode="1,4">
     <div class="head glass">
       <h2>Mes projets</h2>
-      <p>Deux projets perso et un projet d’études, tous en cours.</p>
+      <p>Deux projets perso et deux projets d’études, tous en cours.</p>
     </div>
     <div class="works">
       <article class="work wide glass">
@@ -241,17 +241,35 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
         </div>
       </article>
 
+      <article class="work wide glass">
+        <div class="game">
+          <div class="stack">
+            <h3>Homelab</h3>
+            <p class="state">Infrastructure perso, en préparation</p>
+            <p>Un mini PC reconditionné pour héberger mes services et pratiquer le cloud chez moi. Le matériel est choisi, le plan réseau et la documentation sont écrits. Prochaine étape : l’installation.</p>
+          </div>
+            <ul class="facts">
+              <li><b>Virtualisation</b><span>Proxmox VE</span></li>
+              <li><b>Conteneurs</b><span>Docker, Portainer</span></li>
+              <li><b>Supervision</b><span>Prometheus, Grafana</span></li>
+              <li><b>Réseau</b><span>pfSense, VLAN</span></li>
+              <li><b>Orchestration</b><span>Kubernetes (k3s)</span></li>
+              <li><b>Automatisation</b><span>Ansible, Terraform</span></li>
+            </ul>
+        </div>
+      </article>
+
       <article class="work glass">
-        <h3>Homelab</h3>
-        <p class="state">Infrastructure perso, en préparation</p>
-        <p>Un mini PC reconditionné pour héberger mes services et pratiquer le cloud chez moi. Le matériel est choisi, le plan réseau et la documentation sont écrits. Prochaine étape : l’installation.</p>
+        <h3>NetPulse</h3>
+        <p class="state">SAÉ 32, projet d’études en équipe de cinq, en cours</p>
+        <p>Surveiller un parc de machines en temps réel : des agents mesurent le processeur, la mémoire et le réseau, un serveur central repère les anomalies et prévient les administrateurs.</p>
         <ul class="facts">
-          <li><b>Virtualisation</b><span>Proxmox VE</span></li>
-          <li><b>Conteneurs</b><span>Docker, Portainer</span></li>
-          <li><b>Supervision</b><span>Prometheus, Grafana</span></li>
-          <li><b>Réseau</b><span>pfSense, VLAN</span></li>
-          <li><b>Orchestration</b><span>Kubernetes (k3s)</span></li>
-          <li><b>Automatisation</b><span>Ansible, Terraform</span></li>
+          <li><b>Agents</b><span>Python, Linux et Windows</span></li>
+          <li><b>Serveur</b><span>Python, asyncio</span></li>
+          <li><b>Échanges</b><span>sockets TCP chiffrées (TLS)</span></li>
+          <li><b>Données</b><span>PostgreSQL, Docker</span></li>
+          <li><b>Interface</b><span>Flask, Socket.IO</span></li>
+          <li><b>Sobriété</b><span>envois espacés, purge</span></li>
         </ul>
       </article>
 
@@ -281,7 +299,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
         <li><h3>Trouver mon stage</h3><p>Dix semaines à partir du 12 avril 2027, dans le cloud, les réseaux ou le DevOps.</p></li>
         <li><h3>Faire tourner mon propre cloud</h3><p>Un cluster Kubernetes à la maison, installé et mis à jour automatiquement.</p></li>
         <li><h3>Sortir Loopack</h3><p>Passer de la version de test à un jeu que tout le monde peut télécharger.</p></li>
-        <li><h3>Aller au bout de la SAÉ 34</h3><p>Livrer les six services, et savoir expliquer chaque ligne.</p></li>
+        <li><h3>Mener mes SAÉ au bout</h3><p>Livrer NetPulse et l’infrastructure de la SAÉ 34, et savoir expliquer chaque ligne.</p></li>
       </ul>
     </div>
   </section>
