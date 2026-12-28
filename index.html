@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>fabvibe</title>
-<meta name="description" content="Le hub personnel de Fab : des expériences web à manipuler, ce que je fabrique en ce moment et comment me joindre.">
+<meta name="description" content="Les projets de Fab : un homelab, le jeu mobile Loopack, la SAÉ 34 et des outils web à essayer.">
 <meta name="theme-color" content="#f4552f" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2b0b16" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="fabvibe">
-<meta property="og:description" content="Des expériences web à manipuler, par Fab.">
+<meta property="og:description" content="Homelab, jeu mobile, projets d’études : ce que Fab construit en ce moment.">
 <meta property="og:url" content="https://fabvibe.fr/">
 <link rel="canonical" href="https://fabvibe.fr/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f4552f'/%3E%3Cpath d='M5 16q3.7-13 7.3 0t7.4 0 7.3 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -27,6 +27,7 @@
   --sand:#fff4ee;
   --fill:rgba(255,240,238,.91);
   --fill-solid:#fff0ee;
+  --well-line:rgba(43,11,22,.18);
   --well:rgba(43,11,22,.08);
   --line:rgba(43,11,22,.55);
   --rim:rgba(255,255,255,.95);
@@ -47,6 +48,7 @@
   --sand:#ff9d70;
   --fill:rgba(62,21,34,.91);
   --fill-solid:#3e1522;
+  --well-line:rgba(255,233,228,.2);
   --well:rgba(255,233,228,.1);
   --line:rgba(255,233,228,.55);
   --rim:rgba(255,205,190,.7);
@@ -102,10 +104,9 @@ nav a[aria-current]{color:var(--on-solid)}
 nav a:not([aria-current]):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .drop{position:absolute;z-index:-1;top:7px;left:0;height:46px;width:var(--w,0);border-radius:23px;background:var(--solid);transform:translateX(var(--x,0));transition:transform .55s var(--spring),width .45s var(--out)}
 @media (min-width:760px){nav{bottom:auto;top:18px}html{scroll-padding:64px 0 24px}#accueil{padding-block:104px 48px!important}}
-@media (max-width:350px){nav a{font-size:.9rem;padding:0 9px}}
 
-main{width:min(1120px,100% - 32px);margin-inline:auto;padding-bottom:120px}
-section{padding-block:clamp(56px,9vh,110px)}
+main{position:relative;width:min(1120px,100% - 32px);margin-inline:auto;padding-bottom:120px}
+section{padding-block:clamp(36px,6vh,64px)}
 
 #accueil{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,52px);padding-block:40px 110px}
 h1{font-size:min(20.5vw,15rem,34svh);font-weight:850;letter-spacing:-.045em;line-height:.95;height:1.1em;white-space:nowrap;display:flex;justify-content:center;cursor:default;user-select:none;-webkit-user-select:none}
@@ -118,8 +119,8 @@ h1 span{display:block;font-stretch:100%}
 .btn:hover{transform:scale(1.035)}
 .btn:active{transform:scale(.95);transition-duration:.08s}
 
-.head{padding:clamp(26px,4vw,40px);display:grid;gap:12px;margin-bottom:20px}
-.lab{display:grid;gap:20px}
+.head{padding:clamp(26px,4vw,40px);display:grid;gap:12px;margin-bottom:28px}
+.lab{display:grid;gap:28px}
 .tool{padding:clamp(26px,3.4vw,36px);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .tool>p{max-width:46ch}
 .tool .btn{margin-top:auto}
@@ -127,7 +128,7 @@ h1 span{display:block;font-stretch:100%}
   .lab{grid-template-columns:1fr 1fr}
   .plate{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:center}
 }
-.stack{display:grid;gap:14px;justify-items:start}
+.stack{display:grid;gap:14px;justify-items:start;align-content:start}
 .sliders{display:grid;gap:18px;width:100%}
 .sliders label{display:flex;justify-content:space-between;font-weight:600}
 .sliders output{font-variant-numeric:tabular-nums}
@@ -145,33 +146,62 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
 .lung.in{transform:scale(1.14);transition-duration:4s}
 .lung.out{transition-duration:6s}
 
+.bridge{position:absolute;z-index:1;overflow:visible;pointer-events:none}
+.bridge path:first-child{fill:var(--fill)}
+.bridge path+path{fill:none;stroke:var(--rim);stroke-width:1.5;opacity:.6}
+
+.works{display:grid;gap:28px}
+.works>*,.game>*{min-width:0}
+.work{padding:clamp(26px,3.4vw,40px);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.state{font-weight:700}
+.pano{align-self:stretch;height:clamp(230px,32vw,360px);border-radius:20px;overflow:hidden}
+.pano img{display:block;height:100%;width:auto;max-width:none;will-change:transform}
+.game{display:grid;gap:18px 48px;width:100%}
+.facts{list-style:none;padding:0;width:100%;display:grid}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-top:1px solid var(--well-line)}
+.facts b{font-weight:650}
+.facts span{color:var(--ink-soft);text-align:right}
+.facts .mine{background:var(--solid);color:var(--on-solid);border-color:transparent;border-radius:12px;padding-inline:14px;margin-inline:-14px}
+.facts .mine+.mine{margin-top:4px}
+.facts .mine span{color:inherit}
+.goals{padding:0;list-style:none;display:grid;gap:18px}
+.goals h3{margin-bottom:4px}
+@media (min-width:760px){
+  .works{grid-template-columns:1fr 1fr}
+  .wide{grid-column:1/-1}
+  .game{grid-template-columns:1fr 1fr}
+}
+
 .panel{padding:clamp(28px,5vw,60px);display:grid;gap:20px}
 @media (min-width:760px){.about{grid-template-columns:1fr 1.25fr;gap:56px}}
 .copy{display:grid;gap:16px;align-content:start}
-#contact{min-height:80svh;display:grid;align-content:center}
+#contact{padding-bottom:0}
 
-/* Apparition : on ne masque jamais le contenu, on le déplace seulement */
-@media (prefers-reduced-motion:no-preference){
-  .js .rise{transform:translateY(56px) scale(.965);transition:transform .9s var(--spring)}
-  .js .rise.on{transform:none}
-}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .lung.in,.lung.out{transform:scale(1)}
+  .pano{overflow-x:auto}
+}
+.home svg{display:none}
+@media (max-width:520px){
+  nav a{font-size:clamp(.8125rem,3.95vw,1rem);padding:0 clamp(6px,2.3vw,13px)}
+  .home{width:clamp(44px,12vw,46px);justify-content:center;padding:0}
+  .home svg{display:block}
+  .home span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 }
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
-<a class="skip" href="#labo">Aller au contenu</a>
+<a class="skip" href="#projets">Aller au contenu</a>
 <canvas id="field" aria-hidden="true"></canvas>
 
 <nav class="glass" aria-label="Navigation principale">
   <ul>
-    <li><a href="#accueil" aria-current="true">Accueil</a></li>
+    <li><a class="home" href="#accueil" aria-current="true"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Accueil</span></a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#ambitions">Ambitions</a></li>
     <li><a href="#labo">Labo</a></li>
-    <li><a href="#a-propos">À propos</a></li>
     <li><a href="#contact">Contact</a></li>
     <li class="drop" role="presentation"></li>
   </ul>
@@ -180,22 +210,87 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
 <main>
   <section id="accueil" data-mode="3,5">
     <h1 aria-label="fabvibe"></h1>
-    <div class="intro glass rise">
-      <p class="lead">Salut, moi c’est Fab. Ici je rassemble ce que je fabrique, en commençant par des expériences web à manipuler.</p>
+    <div class="intro glass">
+      <p class="lead">Salut, moi c’est Fab. J’apprends le cloud et le DevOps en construisant : un homelab, un jeu mobile et des projets d’études.</p>
       <div class="actions">
-        <a class="btn" href="#labo">Essayer le labo</a>
+        <a class="btn" href="#projets">Voir mes projets</a>
         <a class="btn alt" href="#contact">Me contacter</a>
       </div>
     </div>
   </section>
 
+  <section id="projets" data-mode="1,4">
+    <div class="head glass">
+      <h2>Mes projets</h2>
+      <p>Deux projets perso et un projet d’études, tous en cours.</p>
+    </div>
+    <div class="works">
+      <article class="work wide glass">
+        <div class="pano"><img src="images/loopack.webp" width="2610" height="560" alt="Loopack en images : une corde entoure des bestioles colorées, qui se tassent en cube, sur la Lune, dans le désert et face à un hérisson géant."></div>
+        <div class="game">
+          <div class="stack">
+            <h3>Loopack</h3>
+            <p class="state">Jeu mobile, en test sur Android</p>
+            <a class="btn" href="https://github.com/Fabx97/loopack-vitrine">Découvrir le jeu</a>
+          </div>
+          <div class="stack">
+            <p>Trace une boucle autour des bestioles : la corde se serre, elles se tassent en cube et filent dans le camion. Mais si un hérisson se glisse dedans, tout éclate.</p>
+            <p>12 mondes, un seul doigt, pas de publicité. Le jeu est développé sous Unity 6 par Claude, l’IA d’Anthropic, à partir de mes demandes écrites.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="work glass">
+        <h3>Homelab</h3>
+        <p class="state">Infrastructure perso, en préparation</p>
+        <p>Un mini PC reconditionné pour héberger mes services et pratiquer le cloud chez moi. Le matériel est choisi, le plan réseau et la documentation sont écrits. Prochaine étape : l’installation.</p>
+        <ul class="facts">
+          <li><b>Virtualisation</b><span>Proxmox VE</span></li>
+          <li><b>Conteneurs</b><span>Docker, Portainer</span></li>
+          <li><b>Supervision</b><span>Prometheus, Grafana</span></li>
+          <li><b>Réseau</b><span>pfSense, VLAN</span></li>
+          <li><b>Orchestration</b><span>Kubernetes (k3s)</span></li>
+          <li><b>Automatisation</b><span>Ansible, Terraform</span></li>
+        </ul>
+      </article>
+
+      <article class="work glass">
+        <h3>SAÉ 34</h3>
+        <p class="state">Projet d’études en groupe de trois, en cours</p>
+        <p>Construire l’infrastructure d’un petit fournisseur d’accès à Internet : six services sous Docker, montés à partir d’une image Debian nue. Je m’occupe de l’authentification des abonnés et de leur base de données.</p>
+        <ul class="facts">
+          <li class="mine"><b>FreeRADIUS</b><span>authentification, ma partie</span></li>
+          <li class="mine"><b>PostgreSQL</b><span>base des abonnés, ma partie</span></li>
+          <li><b>BIND 9</b><span>DNS</span></li>
+          <li><b>chrony</b><span>heure de référence</span></li>
+          <li><b>OpenVPN</b><span>accès distant</span></li>
+          <li><b>Serveur MCP</b><span>outils pour assistant IA</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="ambitions" data-mode="3,4">
+    <div class="panel about glass">
+      <div class="copy">
+        <h2>Où je veux aller</h2>
+        <p>Je vise les métiers du cloud et du DevOps. Ma méthode : construire pour de vrai, documenter, puis automatiser.</p>
+      </div>
+      <ul class="goals">
+        <li><h3>Faire tourner mon propre cloud</h3><p>Un cluster Kubernetes à la maison, installé et mis à jour automatiquement.</p></li>
+        <li><h3>Sortir Loopack</h3><p>Passer de la version de test à un jeu que tout le monde peut télécharger.</p></li>
+        <li><h3>Aller au bout de la SAÉ 34</h3><p>Livrer les six services, et savoir expliquer chaque ligne.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <section id="labo" data-mode="2,7">
-    <div class="head glass rise">
+    <div class="head glass">
       <h2>Le labo</h2>
       <p>Trois petits outils qui fonctionnent directement dans la page.</p>
     </div>
     <div class="lab">
-      <article class="tool plate glass rise">
+      <article class="tool plate glass">
         <div class="stack">
           <h3>Plaque vibrante</h3>
           <p>Sur une plaque qui vibre, le sable se rassemble là où rien ne bouge. Change la vibration et regarde le décor de la page se redessiner.</p>
@@ -213,14 +308,14 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
         </div>
       </article>
 
-      <article class="tool glass rise">
+      <article class="tool glass">
         <h3>Trouve le tempo</h3>
         <p>Tape en rythme sur le bouton pour connaître le tempo d’un morceau.</p>
         <div class="stage"><div><div class="num" id="bpm">–</div><p class="soft" id="bpmhint" role="status">battements par minute</p></div></div>
         <button class="btn" id="tap" type="button">Taper le rythme</button>
       </article>
 
-      <article class="tool glass rise">
+      <article class="tool glass">
         <h3>Respire</h3>
         <p>Quatre secondes pour inspirer, six pour expirer. Suis le cercle.</p>
         <div class="stage"><div class="lung" id="lung"><span id="lungtxt">Prêt</span></div></div>
@@ -229,20 +324,10 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
     </div>
   </section>
 
-  <section id="a-propos" data-mode="1,4">
-    <div class="panel about glass rise">
-      <h2>Un site qui vit au rythme de mes projets</h2>
-      <div class="copy">
-        <p>fabvibe est mon coin du web. J’y mets ce que j’ai envie d’essayer, à l’état de prototype comme une fois terminé.</p>
-        <p><strong>En ce moment :</strong> je construis ce site. Les prochains projets viendront s’ajouter au labo.</p>
-      </div>
-    </div>
-  </section>
-
   <section id="contact" data-mode="4,6">
-    <div class="panel glass rise">
-      <h2>On en parle ?</h2>
-      <p>Une idée, une question, une envie de collaborer ? Retrouve-moi sur GitHub.</p>
+    <div class="panel glass">
+      <h2>On en parle ?</h2>
+      <p>Une idée, une question, une envie de collaborer ? Retrouve-moi sur GitHub.</p>
       <div class="actions"><a class="btn" href="https://github.com/fabx97">Voir mon GitHub</a></div>
     </div>
   </section>
@@ -256,21 +341,40 @@ const PI = Math.PI;
 
 /* ---------- Sable : figures de Chladni ---------- */
 const cv = $('#field'), cx = cv.getContext('2d');
-let W, H, S, ox, oy, N, px, py, off, sand, mode = [3, 5], energy = 0, raf = 0;
+let W, H, S, ox, oy, N, px, py, off, sand, energy = 0, raf = 0;
 const mouse = { x: -999, y: -999, e: 0 };
 
-// Amplitude de la plaque et son gradient, au point (u,v) de [0,1]²
+// Le décor est une somme de figures dont les poids suivent le défilement :
+// d'une section à l'autre, un dessin se déforme jusqu'au suivant, sans coupure.
+const COS = Float32Array.from({ length: 4096 }, (_, i) => Math.cos(i*PI/2048));
+const weights = new Map(), goal = new Map();
+let mix = [];
+function blend() {
+  let moving = 0;
+  for (const k of goal.keys()) if (!weights.has(k)) weights.set(k, 0);
+  for (const [k, w] of weights) {
+    const g = goal.get(k) || 0, v = calm.matches ? g : w + (g - w)*.075;
+    moving = Math.max(moving, Math.abs(g - v));
+    if (v < .004 && !g) weights.delete(k); else weights.set(k, v);
+  }
+  mix = [...weights].filter(e => e[1] > .004).map(([k, w]) => { const [m, n] = k.split(',').map(Number); return { m, n, w, s: m === n ? 1 : -1 }; });
+  return moving;
+}
 function drift(i, k, noise) {
-  const [m, n] = mode, s = m === n ? 1 : -1;
-  const u = px[i], v = py[i];
-  const cnu = Math.cos(n*PI*u), cmv = Math.cos(m*PI*v), cmu = Math.cos(m*PI*u), cnv = Math.cos(n*PI*v);
-  const f = cnu*cmv + s*cmu*cnv - off[i];   // off : épaisseur du trait de sable
-  const gu = -PI*(n*Math.sin(n*PI*u)*cmv + s*m*Math.sin(m*PI*u)*cnv);
-  const gv = -PI*(m*cnu*Math.sin(m*PI*v) + s*n*cmu*Math.sin(n*PI*v));
-  const g = gu*gu + gv*gv + 6;
-  const j = noise * (Math.abs(f) + .12);
-  px[i] = u - k*f*gu/g + (Math.random() - .5)*j;
-  py[i] = v - k*f*gv/g + (Math.random() - .5)*j;
+  const u = px[i]*2048, v = py[i]*2048;
+  let f = -off[i], gu = 0, gv = 0;   // off : épaisseur du trait de sable
+  for (const { m, n, w, s } of mix) {
+    const nu = n*u, mu = m*u, nv = n*v, mv = m*v;
+    const cnu = COS[nu & 4095], cmu = COS[mu & 4095], cnv = COS[nv & 4095], cmv = COS[mv & 4095];
+    f += w*(cnu*cmv + s*cmu*cnv);
+    gu -= w*PI*(n*COS[(nu - 1024) & 4095]*cmv + s*m*COS[(mu - 1024) & 4095]*cnv);
+    gv -= w*PI*(m*cnu*COS[(mv - 1024) & 4095] + s*n*cmu*COS[(nv - 1024) & 4095]);
+  }
+  // Grain coincé hors du dessin pendant une transformation : il retombe ailleurs
+  if (energy > .02 && Math.abs(f) > .3 && Math.random() < .05) return spawn(i);
+  const g = gu*gu + gv*gv + 6, j = noise*(Math.abs(f) + .12);
+  px[i] -= k*f*gu/g + (Math.random() - .5)*j;
+  py[i] -= k*f*gv/g + (Math.random() - .5)*j;
 }
 const spawn = i => { px[i] = (Math.random()*W - ox)/S; py[i] = (Math.random()*H - oy)/S; };
 
@@ -289,7 +393,7 @@ function size() {
 }
 function step() {
   const noise = .011*energy, k = .05 + .05*(1 - energy);
-  const reseed = energy > .45 ? .035 : 0;   // resème le sable pour ne pas laisser de trous
+  const reseed = energy > .45 ? .035 : energy > .1 ? .004 : 0;   // resème le sable pour ne pas laisser de trous
   for (let i = 0; i < N; i++) {
     if (Math.random() < reseed) spawn(i);
     drift(i, k, noise);
@@ -307,18 +411,18 @@ function draw() {
   for (let i = 0; i < N; i++) { const r = 1.1 + (i % 4)*.35; cx.fillRect(px[i]*S + ox, py[i]*S + oy, r, r); }
 }
 function frame() {
-  raf = 0; step(); draw(); word();
+  raf = 0;
+  if (blend() > .004) energy = Math.max(energy, .3);
+  step(); draw(); word(); flow();
   // Tout s'arrête une fois le sable posé : ni mouvement perpétuel, ni batterie gaspillée
   if (energy > .012 || mouse.e > .02 || pluck > .008) wake();
 }
 function wake() { if (!raf && !calm.matches) raf = requestAnimationFrame(frame); }
 function strike(e = 1) {
   energy = Math.max(energy, e);
-  if (calm.matches) { for (let i = 0; i < 160; i++) step(); energy = mouse.e = 0; draw(); }
+  if (calm.matches) { blend(); for (let i = 0; i < 160; i++) step(); energy = mouse.e = 0; draw(); }
   else wake();
 }
-function setMode(m, n) { if (mode[0] === m && mode[1] === n) return; mode = [m, n]; strike(); tune(); }
-
 /* ---------- Titre : une corde dont les lettres s'étirent ---------- */
 const h1 = $('h1');
 const letters = [...'fabvibe'].map(c => { const s = document.createElement('span'); s.textContent = c; s.ariaHidden = 'true'; h1.append(s); return s; });
@@ -359,7 +463,7 @@ if (refracts) {
     }
     g.putImageData(im, 0, 0);
     document.getElementById(id)?.remove();
-    svg.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="s"/><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="d"/><feDisplacementMap in="s" in2="d" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+    svg.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="s"/><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="d"/><feDisplacementMap in="s" in2="d" scale="36" xChannelSelector="R" yChannelSelector="G"/></filter>`);
     el.style.setProperty('--lens', `url(#${id})`); el.classList.add('lens');
   };
   const timers = new Map();
@@ -387,25 +491,83 @@ function place() {
   drop.style.setProperty('--x', a.parentElement.offsetLeft + 'px'); drop.style.setProperty('--w', a.offsetWidth + 'px');
 }
 const user = [2, 7];
-let here = 'accueil';
+let here = '', tops = [];
+const secs = $$('section'), main = $('main');
+const ease = x => { x = Math.min(1, Math.max(0, x)); return x*x*(3 - 2*x); };
+
 function locate() {
-  const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-  let s = $$('section').filter(s => s.getBoundingClientRect().top < innerHeight*.45).pop() || $('section');
-  if (end) s = $$('section').pop();
-  if (s.id === here) return;
-  here = s.id;
-  links.forEach(a => a.hash === '#' + here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  place();
-  setMode(...(here === 'labo' ? user : s.dataset.mode.split(',').map(Number)));
+  const y = scrollY + H*.5, end = scrollY + H >= document.documentElement.scrollHeight - 4;
+  // Poids de chaque figure : fondu étalé autour de la frontière entre deux sections
+  const pass = tops.map((t, i) => i ? ease((y - t)/(H*.6) + .5) : 1);
+  goal.clear();
+  secs.forEach((s, i) => {
+    const w = pass[i]*(1 - (pass[i + 1] ?? 0));
+    const k = s.id === 'labo' ? user.join() : s.dataset.mode;
+    if (w > .001) goal.set(k, (goal.get(k) || 0) + w);
+  });
+  const now = end ? secs.at(-1) : secs[Math.max(0, tops.findLastIndex(t => t < scrollY + H*.45))];
+  if (now.id !== here) {
+    here = now.id;
+    links.forEach(a => a.hash === '#' + here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    place();
+    if (calm.matches) strike();
+  }
+  wake();
 }
 addEventListener('scroll', locate, { passive: true });
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-$$('.rise').forEach(e => io.observe(e));
+
+/* ---------- Ponts : le verre s'étire d'un panneau à l'autre ---------- */
+const plates = $$('main .glass'), pano = $('.pano'), strip = $('.pano img');
+let bridges = [];
+function box(e) { const m = main.getBoundingClientRect(), r = e.getBoundingClientRect(); return { l: r.left - m.left, r: r.right - m.left, t: r.top - m.top, b: r.bottom - m.top }; }
+function measure() {
+  tops = secs.map(s => s.getBoundingClientRect().top + scrollY);
+  $$('.bridge').forEach(b => b.remove()); bridges = [];
+  const B = plates.map(box), y0 = main.getBoundingClientRect().top + scrollY;
+  B.forEach((a, i) => {
+    // Voisins du dessous : la première rangée de panneaux qui chevauche celui-ci en largeur
+    const under = B.filter(b => b.t > a.b - 1 && Math.min(a.r, b.r) - Math.max(a.l, b.l) > 60);
+    const row = Math.min(...under.map(b => b.t));
+    under.filter(b => b.t < row + 4).forEach(b => {
+      const l = Math.max(a.l, b.l), r = Math.min(a.r, b.r), g = b.t - a.b;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'bridge'); svg.setAttribute('aria-hidden', 'true'); svg.innerHTML = '<path/><path/>';
+      svg.style.cssText = `left:${(l + r)/2}px;top:${a.b}px;width:1px;height:${g}px`;
+      main.append(svg);
+      bridges.push({ g, y: y0 + a.b + g/2, half: Math.min((r - l)*.4, 90 + g*1.5), p: svg.children, last: -1 });
+    });
+  });
+  flow();
+}
+function flow() {
+  for (const b of bridges) {
+    const at = (b.y - scrollY)/H;               // 0 : haut de l'écran, 1 : bas
+    const s = calm.matches ? 1 : Math.min(ease((1.02 - at)/.38), ease((at + .06)/.2));
+    if (Math.abs(s - b.last) < .002) continue;
+    b.last = s;
+    const { g, half: h } = b, lip = 9, join = .42;
+    let fill, edge;
+    if (s < join) {                             // deux gouttes qui se cherchent
+      const d = g/2*s/join, q = h*.45;
+      const up = `M${-h} 0C${-q} 0 ${-q*.7} ${d} 0 ${d}S${q} 0 ${h} 0`, dn = `M${-h} ${g}C${-q} ${g} ${-q*.7} ${g - d} 0 ${g - d}S${q} ${g} ${h} ${g}`;
+      fill = `${up}Q0 ${-lip*2*s/join} ${-h} 0Z${dn}Q0 ${g + lip*2*s/join} ${-h} ${g}Z`; edge = up + dn;
+    } else {                                    // elles se rejoignent et le pont s'élargit
+      const c = h*.62*ease((s - join)/(1 - join)), q = c + (h - c)*.45;
+      const lf = `${-h} 0C${-q} 0 ${-c} ${g*.12} ${-c} ${g/2}S${-q} ${g} ${-h} ${g}`, rt = `${h} ${g}C${q} ${g} ${c} ${g*.88} ${c} ${g/2}S${q} 0 ${h} 0`;
+      fill = `M${lf}Q0 ${g + lip*2} ${rt}Q0 ${-lip*2} ${-h} 0Z`; edge = `M${lf}M${rt}`;
+    }
+    b.p[0].setAttribute('d', fill); b.p[1].setAttribute('d', edge);
+  }
+  if (!calm.matches) {                          // le panorama glisse avec la page
+    const r = pano.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < H) strip.style.transform = `translate3d(${-(strip.offsetWidth - r.width)*ease((H - r.top)/(H + r.height))}px,0,0)`;
+  }
+}
 
 /* ---------- Labo : plaque ---------- */
 const mi = $('#m'), ni = $('#n'), snd = $('#sound');
 let ac, osc, vol, on = false;
-const pitch = () => 90 + (mode[0]**2 + mode[1]**2)*4;
+const pitch = () => 90 + (user[0]**2 + user[1]**2)*4;
 function tune() { if (on) osc.frequency.setTargetAtTime(pitch(), ac.currentTime, .06); }
 function play(v) {
   on = v;
@@ -423,7 +585,7 @@ snd.onclick = () => play(!on);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { play(false); breathing(false); } });
 [mi, ni].forEach(i => i.oninput = () => {
   user[0] = +mi.value; user[1] = +ni.value;
-  $('#mo').value = mi.value; $('#no').value = ni.value; setMode(...user);
+  $('#mo').value = mi.value; $('#no').value = ni.value; locate(); strike(.5); tune();
 });
 
 /* ---------- Labo : tempo ---------- */
@@ -453,8 +615,11 @@ bb.onclick = () => breathing(!timer);
 /* ---------- Démarrage ---------- */
 const paint = () => { sand = getComputedStyle(document.documentElement).getPropertyValue('--sand'); if (px) draw(); };
 paint(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
-size(); addEventListener('resize', () => { size(); place(); });
-place(); document.fonts?.ready.then(place); locate();
+const layout = () => { measure(); place(); locate(); };
+W = innerWidth; H = innerHeight; measure(); locate(); W = 0; size();
+new ResizeObserver(layout).observe(main);
+addEventListener('resize', () => { size(); layout(); });
+document.fonts?.ready.then(layout);
 })();
 </script>
 </body>
