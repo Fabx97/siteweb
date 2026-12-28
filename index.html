@@ -1,10 +1,461 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <title>fabvibe</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>fabvibe</title>
+<meta name="description" content="Le hub personnel de Fab : des expériences web à manipuler, ce que je fabrique en ce moment et comment me joindre.">
+<meta name="theme-color" content="#f4552f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b0b16" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="fabvibe">
+<meta property="og:description" content="Des expériences web à manipuler, par Fab.">
+<meta property="og:url" content="https://fabvibe.fr/">
+<link rel="canonical" href="https://fabvibe.fr/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f4552f'/%3E%3Cpath d='M5 16q3.7-13 7.3 0t7.4 0 7.3 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --ink:#2b0b16;
+  --ink-soft:#66404a;
+  --ground:#f4552f;
+  --glow-a:#ffb02e;
+  --glow-b:#e2316d;
+  --sand:#fff4ee;
+  --fill:rgba(255,240,238,.91);
+  --fill-solid:#fff0ee;
+  --well:rgba(43,11,22,.08);
+  --line:rgba(43,11,22,.55);
+  --rim:rgba(255,255,255,.95);
+  --rim-low:rgba(255,255,255,.25);
+  --shade:rgba(110,10,30,.28);
+  --solid:#2b0b16;
+  --on-solid:#fff0ee;
+  --r:32px;
+  --spring:cubic-bezier(.3,1.45,.5,1);
+  --out:cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#ffe9e4;
+  --ink-soft:#d3aaa9;
+  --ground:#2b0b16;
+  --glow-a:#8f2a18;
+  --glow-b:#6d1440;
+  --sand:#ff9d70;
+  --fill:rgba(62,21,34,.91);
+  --fill-solid:#3e1522;
+  --well:rgba(255,233,228,.1);
+  --line:rgba(255,233,228,.55);
+  --rim:rgba(255,205,190,.7);
+  --rim-low:rgba(255,205,190,.12);
+  --shade:rgba(0,0,0,.45);
+  --solid:#ffb02e;
+  --on-solid:#2b0b16;
+}}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding:32px 0 96px;background:var(--ground);-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+h1,h2,h3,.num{font-family:Anybody,"Schibsted Grotesk",sans-serif;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.1rem);font-weight:800;font-stretch:115%;letter-spacing:-.02em}
+h3{font-size:1.4rem;font-weight:750;font-stretch:110%;letter-spacing:-.01em}
+p{max-width:58ch;text-wrap:pretty}
+.soft{color:var(--ink-soft)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:fixed;z-index:20;top:12px;left:12px;padding:12px 18px;border-radius:14px;background:var(--solid);color:var(--on-solid);transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 50vmax at 88% 8%,var(--glow-a),transparent 70%),
+    radial-gradient(70vmax 60vmax at 5% 95%,var(--glow-b),transparent 70%),
+    var(--ground)}
+
+/* Verre : le bord réfracte le décor, le centre reste opaque pour la lecture. */
+.glass{position:relative;isolation:isolate;border-radius:var(--r);
+  -webkit-backdrop-filter:blur(10px) saturate(1.5);
+  backdrop-filter:blur(10px) saturate(1.5);
+  box-shadow:0 18px 44px -16px var(--shade),0 2px 6px -2px var(--shade)}
+.glass.lens{backdrop-filter:var(--lens) saturate(1.4)}
+.glass::before{content:"";position:absolute;z-index:-1;inset:7px;border-radius:calc(var(--r) - 7px);background:var(--fill);box-shadow:0 0 9px 7px var(--fill);clip-path:inset(-7px round var(--r))}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
+  background:conic-gradient(from var(--a,-50deg),var(--rim),var(--rim-low) 25%,var(--rim-low) 40%,var(--rim) 52%,var(--rim-low) 70%,var(--rim));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--on-solid)}
+  :root{--fill:#fff0ee;--ink-soft:var(--ink)}
+}
+@media (prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark),(prefers-contrast:more) and (prefers-color-scheme:dark){
+  .glass{background:#3e1522}:root{--fill:#3e1522}
+}
+
+/* Navigation : sous le pouce sur mobile, en haut sur grand écran */
+nav{--r:30px;position:fixed!important;z-index:10;left:50%;translate:-50% 0;bottom:calc(14px + env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}
+nav.glass::before{opacity:1;background:color-mix(in srgb,var(--fill),var(--fill-solid) 70%)}
+nav ul{display:flex;list-style:none;padding:7px;position:relative}
+nav a{display:flex;align-items:center;min-height:46px;padding:0 clamp(11px,3.4vw,22px);border-radius:23px;color:var(--ink);text-decoration:none;font-weight:600;font-size:1rem;white-space:nowrap;transition:color .25s}
+nav a[aria-current]{color:var(--on-solid)}
+nav a:not([aria-current]):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.drop{position:absolute;z-index:-1;top:7px;left:0;height:46px;width:var(--w,0);border-radius:23px;background:var(--solid);transform:translateX(var(--x,0));transition:transform .55s var(--spring),width .45s var(--out)}
+@media (min-width:760px){nav{bottom:auto;top:18px}html{scroll-padding:64px 0 24px}#accueil{padding-block:104px 48px!important}}
+@media (max-width:350px){nav a{font-size:.9rem;padding:0 9px}}
+
+main{width:min(1120px,100% - 32px);margin-inline:auto;padding-bottom:120px}
+section{padding-block:clamp(56px,9vh,110px)}
+
+#accueil{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,52px);padding-block:40px 110px}
+h1{font-size:min(20.5vw,15rem,34svh);font-weight:850;letter-spacing:-.045em;line-height:.95;height:1.1em;white-space:nowrap;display:flex;justify-content:center;cursor:default;user-select:none;-webkit-user-select:none}
+h1 span{display:block;font-stretch:100%}
+.intro{padding:clamp(26px,4vw,40px);display:grid;gap:22px;width:min(620px,100%);align-self:center}
+.intro .lead{font-size:clamp(1.25rem,1.05rem + .9vw,1.6rem);line-height:1.35;font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:25px;border:2px solid var(--solid);background:var(--solid);color:var(--on-solid);font:650 1.0625rem/1 "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .4s var(--spring)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:scale(1.035)}
+.btn:active{transform:scale(.95);transition-duration:.08s}
+
+.head{padding:clamp(26px,4vw,40px);display:grid;gap:12px;margin-bottom:20px}
+.lab{display:grid;gap:20px}
+.tool{padding:clamp(26px,3.4vw,36px);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.tool>p{max-width:46ch}
+.tool .btn{margin-top:auto}
+@media (min-width:760px){
+  .lab{grid-template-columns:1fr 1fr}
+  .plate{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:center}
+}
+.stack{display:grid;gap:14px;justify-items:start}
+.sliders{display:grid;gap:18px;width:100%}
+.sliders label{display:flex;justify-content:space-between;font-weight:600}
+.sliders output{font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:transparent;cursor:pointer;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--line)}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:30px;margin-top:-10px;border-radius:15px;background:var(--solid);border:0;transition:transform .3s var(--spring)}
+input[type=range]::-moz-range-thumb{width:44px;height:30px;border-radius:15px;background:var(--solid);border:0}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
+.stage{width:100%;height:190px;border-radius:20px;background:var(--well);display:grid;place-items:center;text-align:center;overflow:hidden}
+.num{font-size:4.5rem;font-weight:800;font-stretch:120%;font-variant-numeric:tabular-nums;line-height:1}
+.beat{animation:beat .28s var(--out)}
+@keyframes beat{from{transform:scale(1.13)}}
+.lung{width:150px;height:150px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;font-weight:650;font-size:1.0625rem;transform:scale(.72);transition:transform 1s ease-in-out}
+.lung.in{transform:scale(1.14);transition-duration:4s}
+.lung.out{transition-duration:6s}
+
+.panel{padding:clamp(28px,5vw,60px);display:grid;gap:20px}
+@media (min-width:760px){.about{grid-template-columns:1fr 1.25fr;gap:56px}}
+.copy{display:grid;gap:16px;align-content:start}
+#contact{min-height:80svh;display:grid;align-content:center}
+
+/* Apparition : on ne masque jamais le contenu, on le déplace seulement */
+@media (prefers-reduced-motion:no-preference){
+  .js .rise{transform:translateY(56px) scale(.965);transition:transform .9s var(--spring)}
+  .js .rise.on{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .lung.in,.lung.out{transform:scale(1)}
+}
+</style>
 </head>
 <body>
-  <h1>Mon site est en ligne</h1>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#labo">Aller au contenu</a>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<nav class="glass" aria-label="Navigation principale">
+  <ul>
+    <li><a href="#accueil" aria-current="true">Accueil</a></li>
+    <li><a href="#labo">Labo</a></li>
+    <li><a href="#a-propos">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li class="drop" role="presentation"></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="accueil" data-mode="3,5">
+    <h1 aria-label="fabvibe"></h1>
+    <div class="intro glass rise">
+      <p class="lead">Salut, moi c’est Fab. Ici je rassemble ce que je fabrique, en commençant par des expériences web à manipuler.</p>
+      <div class="actions">
+        <a class="btn" href="#labo">Essayer le labo</a>
+        <a class="btn alt" href="#contact">Me contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="labo" data-mode="2,7">
+    <div class="head glass rise">
+      <h2>Le labo</h2>
+      <p>Trois petits outils qui fonctionnent directement dans la page.</p>
+    </div>
+    <div class="lab">
+      <article class="tool plate glass rise">
+        <div class="stack">
+          <h3>Plaque vibrante</h3>
+          <p>Sur une plaque qui vibre, le sable se rassemble là où rien ne bouge. Change la vibration et regarde le décor de la page se redessiner.</p>
+          <button class="btn alt" id="sound" type="button">Activer le son</button>
+        </div>
+        <div class="sliders">
+          <div>
+            <label for="m">Première onde <output id="mo" for="m">2</output></label>
+            <input type="range" id="m" min="1" max="9" value="2">
+          </div>
+          <div>
+            <label for="n">Deuxième onde <output id="no" for="n">7</output></label>
+            <input type="range" id="n" min="1" max="9" value="7">
+          </div>
+        </div>
+      </article>
+
+      <article class="tool glass rise">
+        <h3>Trouve le tempo</h3>
+        <p>Tape en rythme sur le bouton pour connaître le tempo d’un morceau.</p>
+        <div class="stage"><div><div class="num" id="bpm">–</div><p class="soft" id="bpmhint" role="status">battements par minute</p></div></div>
+        <button class="btn" id="tap" type="button">Taper le rythme</button>
+      </article>
+
+      <article class="tool glass rise">
+        <h3>Respire</h3>
+        <p>Quatre secondes pour inspirer, six pour expirer. Suis le cercle.</p>
+        <div class="stage"><div class="lung" id="lung"><span id="lungtxt">Prêt</span></div></div>
+        <button class="btn" id="breathe" type="button">Commencer</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="a-propos" data-mode="1,4">
+    <div class="panel about glass rise">
+      <h2>Un site qui vit au rythme de mes projets</h2>
+      <div class="copy">
+        <p>fabvibe est mon coin du web. J’y mets ce que j’ai envie d’essayer, à l’état de prototype comme une fois terminé.</p>
+        <p><strong>En ce moment :</strong> je construis ce site. Les prochains projets viendront s’ajouter au labo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-mode="4,6">
+    <div class="panel glass rise">
+      <h2>On en parle ?</h2>
+      <p>Une idée, une question, une envie de collaborer ? Retrouve-moi sur GitHub.</p>
+      <div class="actions"><a class="btn" href="https://github.com/fabx97">Voir mon GitHub</a></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const PI = Math.PI;
+
+/* ---------- Sable : figures de Chladni ---------- */
+const cv = $('#field'), cx = cv.getContext('2d');
+let W, H, S, ox, oy, N, px, py, off, sand, mode = [3, 5], energy = 0, raf = 0;
+const mouse = { x: -999, y: -999, e: 0 };
+
+// Amplitude de la plaque et son gradient, au point (u,v) de [0,1]²
+function drift(i, k, noise) {
+  const [m, n] = mode, s = m === n ? 1 : -1;
+  const u = px[i], v = py[i];
+  const cnu = Math.cos(n*PI*u), cmv = Math.cos(m*PI*v), cmu = Math.cos(m*PI*u), cnv = Math.cos(n*PI*v);
+  const f = cnu*cmv + s*cmu*cnv - off[i];   // off : épaisseur du trait de sable
+  const gu = -PI*(n*Math.sin(n*PI*u)*cmv + s*m*Math.sin(m*PI*u)*cnv);
+  const gv = -PI*(m*cnu*Math.sin(m*PI*v) + s*n*cmu*Math.sin(n*PI*v));
+  const g = gu*gu + gv*gv + 6;
+  const j = noise * (Math.abs(f) + .12);
+  px[i] = u - k*f*gu/g + (Math.random() - .5)*j;
+  py[i] = v - k*f*gv/g + (Math.random() - .5)*j;
+}
+const spawn = i => { px[i] = (Math.random()*W - ox)/S; py[i] = (Math.random()*H - oy)/S; };
+
+function size() {
+  const w = innerWidth, h = innerHeight;
+  if (w === W && Math.abs(h - H) < 120) return;   // barre d'adresse mobile
+  W = w; H = h;
+  const d = Math.min(devicePixelRatio || 1, 2);
+  cv.width = W*d; cv.height = H*d; cx.setTransform(d, 0, 0, d, 0, 0);
+  S = Math.max(W, H); ox = (W - S)/2; oy = (H - S)/2;
+  N = Math.round(Math.min(11000, Math.max(3500, W*H/110)));
+  px = new Float32Array(N); py = new Float32Array(N);
+  off = Float32Array.from({ length: N }, () => (Math.random() + Math.random() + Math.random() - 1.5)*.13);
+  for (let i = 0; i < N; i++) spawn(i);
+  strike();
+}
+function step() {
+  const noise = .011*energy, k = .05 + .05*(1 - energy);
+  const reseed = energy > .45 ? .035 : 0;   // resème le sable pour ne pas laisser de trous
+  for (let i = 0; i < N; i++) {
+    if (Math.random() < reseed) spawn(i);
+    drift(i, k, noise);
+    if (mouse.e > .02) {
+      const dx = px[i]*S + ox - mouse.x, dy = py[i]*S + oy - mouse.y, q = dx*dx + dy*dy;
+      if (q < 12000) { const p = mouse.e*(1 - q/12000)*7/S/Math.sqrt(q + 1); px[i] += dx*p; py[i] += dy*p; }
+    }
+    const x = px[i]*S + ox, y = py[i]*S + oy;
+    if (x < -20 || x > W + 20 || y < -20 || y > H + 20) spawn(i);
+  }
+  energy *= .982; mouse.e *= .95;
+}
+function draw() {
+  cx.clearRect(0, 0, W, H); cx.fillStyle = sand;
+  for (let i = 0; i < N; i++) { const r = 1.1 + (i % 4)*.35; cx.fillRect(px[i]*S + ox, py[i]*S + oy, r, r); }
+}
+function frame() {
+  raf = 0; step(); draw(); word();
+  // Tout s'arrête une fois le sable posé : ni mouvement perpétuel, ni batterie gaspillée
+  if (energy > .012 || mouse.e > .02 || pluck > .008) wake();
+}
+function wake() { if (!raf && !calm.matches) raf = requestAnimationFrame(frame); }
+function strike(e = 1) {
+  energy = Math.max(energy, e);
+  if (calm.matches) { for (let i = 0; i < 160; i++) step(); energy = mouse.e = 0; draw(); }
+  else wake();
+}
+function setMode(m, n) { if (mode[0] === m && mode[1] === n) return; mode = [m, n]; strike(); tune(); }
+
+/* ---------- Titre : une corde dont les lettres s'étirent ---------- */
+const h1 = $('h1');
+const letters = [...'fabvibe'].map(c => { const s = document.createElement('span'); s.textContent = c; s.ariaHidden = 'true'; h1.append(s); return s; });
+let pluck = 1, t = 0;
+function word() {
+  if (pluck < .004 || scrollY > H) return;
+  t += .085; pluck *= .987;
+  letters.forEach((s, i) => {
+    const a = Math.sin(t*1.6 - i*.95)*pluck;
+    s.style.fontStretch = (100 + 46*a).toFixed(1) + '%';
+    s.style.transform = `translateY(${(Math.cos(t*1.6 - i*.95)*pluck*7).toFixed(2)}%)`;
+  });
+}
+h1.addEventListener('pointerenter', () => { pluck = Math.max(pluck, .8); wake(); });
+h1.addEventListener('pointerdown', () => { pluck = 1; strike(.6); });
+
+/* ---------- Verre : carte de réfraction calculée pour chaque panneau ---------- */
+// backdrop-filter:url() n'est rendu que par Chromium ; ailleurs, le flou CSS suffit.
+const refracts = !!navigator.userAgentData?.brands?.some(b => b.brand === 'Chromium');
+if (refracts) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.setAttribute('aria-hidden', 'true');
+  svg.style.position = 'absolute'; document.body.append(svg);
+  const build = (el, id) => {
+    const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
+    const q = 2, cw = Math.ceil(w/q), ch = Math.ceil(h/q), R = parseFloat(getComputedStyle(el).borderTopLeftRadius), band = 20;
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const g = c.getContext('2d'), im = g.createImageData(cw, ch), D = im.data;
+    for (let y = 0, p = 0; y < ch; y++) for (let x = 0; x < cw; x++, p += 4) {
+      const X = x*q - w/2, Y = y*q - h/2, ax = Math.abs(X) - w/2 + R, ay = Math.abs(Y) - h/2 + R;
+      const l = Math.hypot(Math.max(ax, 0), Math.max(ay, 0));
+      const depth = R - l - Math.min(Math.max(ax, ay), 0);
+      let nx = 0, ny = 0;
+      if (l > 0) { nx = Math.max(ax, 0)/l; ny = Math.max(ay, 0)/l; } else if (ax > ay) nx = 1; else ny = 1;
+      const b = Math.pow(Math.max(0, 1 - Math.max(depth, 0)/band), 2);
+      D[p] = 128 - Math.sign(X)*nx*b*127; D[p+1] = 128 - Math.sign(Y)*ny*b*127; D[p+2] = 128; D[p+3] = 255;
+    }
+    g.putImageData(im, 0, 0);
+    document.getElementById(id)?.remove();
+    svg.insertAdjacentHTML('beforeend', `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="s"/><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="d"/><feDisplacementMap in="s" in2="d" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+    el.style.setProperty('--lens', `url(#${id})`); el.classList.add('lens');
+  };
+  const timers = new Map();
+  const ro = new ResizeObserver(es => es.forEach(({ target }) => {
+    clearTimeout(timers.get(target));
+    timers.set(target, setTimeout(build, 120, target, target.dataset.lens));
+  }));
+  $$('.glass').forEach((el, i) => { el.dataset.lens = 'lens' + i; ro.observe(el); });
+}
+
+/* ---------- Pointeur : reflet du verre et sable repoussé ---------- */
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  addEventListener('pointermove', e => {
+    if (calm.matches) return;
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.e = 1; wake();
+    const g = e.target.closest?.('.glass');
+    if (g) { const r = g.getBoundingClientRect(); g.style.setProperty('--a', Math.atan2(e.clientY - r.top - r.height/2, e.clientX - r.left - r.width/2)*180/PI + 90 + 'deg'); }
+  }, { passive: true });
+}
+
+/* ---------- Navigation ---------- */
+const links = $$('nav a'), drop = $('.drop');
+function place() {
+  const a = $('nav a[aria-current]');
+  drop.style.setProperty('--x', a.parentElement.offsetLeft + 'px'); drop.style.setProperty('--w', a.offsetWidth + 'px');
+}
+const user = [2, 7];
+let here = 'accueil';
+function locate() {
+  const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+  let s = $$('section').filter(s => s.getBoundingClientRect().top < innerHeight*.45).pop() || $('section');
+  if (end) s = $$('section').pop();
+  if (s.id === here) return;
+  here = s.id;
+  links.forEach(a => a.hash === '#' + here ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  place();
+  setMode(...(here === 'labo' ? user : s.dataset.mode.split(',').map(Number)));
+}
+addEventListener('scroll', locate, { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+$$('.rise').forEach(e => io.observe(e));
+
+/* ---------- Labo : plaque ---------- */
+const mi = $('#m'), ni = $('#n'), snd = $('#sound');
+let ac, osc, vol, on = false;
+const pitch = () => 90 + (mode[0]**2 + mode[1]**2)*4;
+function tune() { if (on) osc.frequency.setTargetAtTime(pitch(), ac.currentTime, .06); }
+function play(v) {
+  on = v;
+  if (v && !ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    osc = ac.createOscillator(); vol = ac.createGain(); vol.gain.value = 0;
+    osc.frequency.value = pitch(); osc.connect(vol).connect(ac.destination); osc.start();
+  }
+  if (!ac) return;
+  if (v) ac.resume();
+  vol.gain.setTargetAtTime(v ? .07 : 0, ac.currentTime, .08); tune();
+  snd.textContent = v ? 'Couper le son' : 'Activer le son';
+}
+snd.onclick = () => play(!on);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { play(false); breathing(false); } });
+[mi, ni].forEach(i => i.oninput = () => {
+  user[0] = +mi.value; user[1] = +ni.value;
+  $('#mo').value = mi.value; $('#no').value = ni.value; setMode(...user);
+});
+
+/* ---------- Labo : tempo ---------- */
+const bpm = $('#bpm'), hint = $('#bpmhint'); let taps = [];
+$('#tap').onclick = () => {
+  const now = performance.now();
+  if (now - taps.at(-1) > 2500) taps = [];
+  taps = [...taps, now].slice(-9);
+  if (taps.length > 2) { bpm.textContent = Math.round(60000*(taps.length - 1)/(now - taps[0])); hint.textContent = 'battements par minute'; }
+  else { bpm.textContent = '–'; hint.textContent = 'Continue…'; }
+  bpm.classList.remove('beat'); void bpm.offsetWidth; bpm.classList.add('beat');
+};
+
+/* ---------- Labo : respiration ---------- */
+const lung = $('#lung'), lt = $('#lungtxt'), bb = $('#breathe'); let timer = 0;
+function breathing(v) {
+  clearTimeout(timer); timer = 0;
+  bb.textContent = v ? 'Arrêter' : 'Commencer';
+  if (!v) { lung.className = 'lung'; lt.textContent = 'Prêt'; return; }
+  (function cycle(inhale) {
+    lung.className = 'lung ' + (inhale ? 'in' : 'out'); lt.textContent = inhale ? 'Inspire' : 'Expire';
+    timer = setTimeout(cycle, inhale ? 4000 : 6000, !inhale);
+  })(true);
+}
+bb.onclick = () => breathing(!timer);
+
+/* ---------- Démarrage ---------- */
+const paint = () => { sand = getComputedStyle(document.documentElement).getPropertyValue('--sand'); if (px) draw(); };
+paint(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+size(); addEventListener('resize', () => { size(); place(); });
+place(); document.fonts?.ready.then(place); locate();
+})();
+</script>
 </body>
 </html>
