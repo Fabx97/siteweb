@@ -61,7 +61,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding:32px 0 96px;background:var(--ground);-webkit-text-size-adjust:100%}
 body{font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);overflow-x:clip}
-h1,h2,h3,.num{font-family:Anybody,"Schibsted Grotesk",sans-serif;line-height:1.08;text-wrap:balance}
+h1,h2,h3{font-family:Anybody,"Schibsted Grotesk",sans-serif;line-height:1.08;text-wrap:balance}
 h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.1rem);font-weight:800;font-stretch:115%;letter-spacing:-.02em}
 h3{font-size:1.4rem;font-weight:750;font-stretch:110%;letter-spacing:-.01em}
 p{max-width:58ch;text-wrap:pretty}
@@ -125,10 +125,9 @@ h1 span{display:block;font-stretch:100%}
 .tool>p{max-width:46ch}
 .tool .btn{margin-top:auto}
 @media (min-width:760px){
-  .lab{grid-template-columns:1fr 1fr}
-  .plate{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:center}
+  .plate{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:center}
 }
-.stack{display:grid;gap:14px;justify-items:start;align-content:start}
+.stack{width:100%;display:grid;gap:14px;justify-items:start;align-content:start}
 .sliders{display:grid;gap:18px;width:100%}
 .sliders label{display:flex;justify-content:space-between;font-weight:600}
 .sliders output{font-variant-numeric:tabular-nums}
@@ -138,13 +137,29 @@ input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:30px;margin-top:-10px;border-radius:15px;background:var(--solid);border:0;transition:transform .3s var(--spring)}
 input[type=range]::-moz-range-thumb{width:44px;height:30px;border-radius:15px;background:var(--solid);border:0}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
-.stage{width:100%;height:190px;border-radius:20px;background:var(--well);display:grid;place-items:center;text-align:center;overflow:hidden}
-.num{font-size:4.5rem;font-weight:800;font-stretch:120%;font-variant-numeric:tabular-nums;line-height:1}
-.beat{animation:beat .28s var(--out)}
-@keyframes beat{from{transform:scale(1.13)}}
-.lung{width:150px;height:150px;border-radius:50%;background:var(--solid);color:var(--on-solid);display:grid;place-items:center;font-weight:650;font-size:1.0625rem;transform:scale(.72);transition:transform 1s ease-in-out}
-.lung.in{transform:scale(1.14);transition-duration:4s}
-.lung.out{transition-duration:6s}
+.rack{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.node{display:grid;gap:10px;align-content:start;padding:12px 10px;border:2px solid var(--line);border-radius:20px;background:var(--well);color:var(--ink);font:650 1rem/1.25 "Schibsted Grotesk",system-ui,sans-serif;cursor:pointer;touch-action:manipulation;transition:transform .4s var(--spring)}
+.node:active{transform:scale(.96);transition-duration:.08s}
+.node:hover{border-color:var(--ink)}
+.node span:first-child{white-space:nowrap}
+@media (max-width:420px){.rack{gap:8px}.node{padding:12px 6px;font-size:.875rem}.node small{font-size:.8125rem!important}}
+.node small{display:block;font-size:.875rem;font-weight:500}
+.node[aria-pressed=false]{border-style:dashed;background:transparent}
+.pods{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;aspect-ratio:1;align-content:start}
+.pod{aspect-ratio:1;border-radius:32%;background:var(--solid);transition:opacity .35s,scale .35s var(--out)}
+.pod.lost{opacity:.22;scale:.6}
+.say{min-height:3.2em;font-weight:600}
+.field{width:100%;display:grid;gap:6px}
+.field label{font-weight:600}
+.field input[type=text]{width:100%;min-height:50px;padding:0 16px;border:2px solid var(--line);border-radius:16px;background:var(--well);color:var(--ink);font:600 1.125rem/1 "Schibsted Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.field input[aria-invalid=true]{border-color:var(--ink);border-style:dashed}
+.err{font-weight:600}
+.err:empty{display:none}
+.bits{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.bits div{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+.bits i{font:600 .875rem/1 "Schibsted Grotesk",system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;display:grid;place-items:center;height:30px;border-radius:7px;background:var(--well);transition:background .3s var(--d,0s),color .3s var(--d,0s),transform .45s var(--spring) var(--d,0s)}
+.bits i.net{background:var(--solid);color:var(--on-solid);transform:translateY(-2px)}
+.facts.live span{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 
 .bridge{position:absolute;z-index:1;overflow:visible;pointer-events:none}
 .bridge path:first-child{fill:var(--fill)}
@@ -180,7 +195,6 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .lung.in,.lung.out{transform:scale(1)}
   .pano{overflow-x:auto}
 }
 .home svg{display:none}
@@ -307,7 +321,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
   <section id="labo" data-mode="2,7">
     <div class="head glass">
       <h2>Le labo</h2>
-      <p>Trois petits outils qui fonctionnent directement dans la page.</p>
+      <p>Trois expériences autour des ondes, des serveurs et des réseaux, à manipuler directement dans la page.</p>
     </div>
     <div class="lab">
       <article class="tool plate glass">
@@ -328,18 +342,41 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18,.9)}
         </div>
       </article>
 
-      <article class="tool glass">
-        <h3>Trouve le tempo</h3>
-        <p>Tape en rythme sur le bouton pour connaître le tempo d’un morceau.</p>
-        <div class="stage"><div><div class="num" id="bpm">–</div><p class="soft" id="bpmhint" role="status">battements par minute</p></div></div>
-        <button class="btn" id="tap" type="button">Taper le rythme</button>
+      <article class="tool plate glass">
+        <div class="stack">
+        <h3>Fais tomber un serveur</h3>
+        <p>Trois serveurs font tourner neuf copies d’une application. Touche un serveur pour le couper : les autres reprennent ses copies, comme dans un cluster Kubernetes.</p>
+        <p class="say" id="say" role="status">9 copies sur 9 en service.</p>
+        <button class="btn alt" id="reset" type="button">Remettre à zéro</button>
+        </div>
+        <div class="rack" id="rack"></div>
       </article>
 
-      <article class="tool glass">
-        <h3>Respire</h3>
-        <p>Quatre secondes pour inspirer, six pour expirer. Suis le cercle.</p>
-        <div class="stage"><div class="lung" id="lung"><span id="lungtxt">Prêt</span></div></div>
-        <button class="btn" id="breathe" type="button">Commencer</button>
+      <article class="tool plate glass">
+        <div class="stack">
+        <h3>Découpe un réseau</h3>
+        <p>Choisis une adresse et une taille de masque. Les bits foncés désignent le réseau, les clairs les machines.</p>
+        <div class="field">
+          <label for="ip">Adresse IPv4</label>
+          <input type="text" id="ip" value="192.168.1.10" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="15" aria-describedby="iperr">
+          <p class="err" id="iperr" role="alert"></p>
+        </div>
+        <div class="sliders"><div>
+          <label for="cidr">Masque <output id="cidrout" for="cidr">/24</output></label>
+          <input type="range" id="cidr" min="8" max="30" value="24">
+        </div></div>
+        </div>
+        <div class="stack">
+        <div class="bits" id="bits" aria-hidden="true"></div>
+        <ul class="facts live">
+          <li><b>Réseau</b><span id="r-net"></span></li>
+          <li><b>Masque</b><span id="r-mask"></span></li>
+          <li><b>Machines</b><span id="r-hosts"></span></li>
+          <li><b>Première</b><span id="r-first"></span></li>
+          <li><b>Dernière</b><span id="r-last"></span></li>
+          <li><b>Diffusion</b><span id="r-bcast"></span></li>
+        </ul>
+        </div>
       </article>
     </div>
   </section>
@@ -602,35 +639,87 @@ function play(v) {
   snd.textContent = v ? 'Couper le son' : 'Activer le son';
 }
 snd.onclick = () => play(!on);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { play(false); breathing(false); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { play(false); } });
 [mi, ni].forEach(i => i.oninput = () => {
   user[0] = +mi.value; user[1] = +ni.value;
   $('#mo').value = mi.value; $('#no').value = ni.value; locate(); strike(.5); tune();
 });
 
-/* ---------- Labo : tempo ---------- */
-const bpm = $('#bpm'), hint = $('#bpmhint'); let taps = [];
-$('#tap').onclick = () => {
-  const now = performance.now();
-  if (now - taps.at(-1) > 2500) taps = [];
-  taps = [...taps, now].slice(-9);
-  if (taps.length > 2) { bpm.textContent = Math.round(60000*(taps.length - 1)/(now - taps[0])); hint.textContent = 'battements par minute'; }
-  else { bpm.textContent = '–'; hint.textContent = 'Continue…'; }
-  bpm.classList.remove('beat'); void bpm.offsetWidth; bpm.classList.add('beat');
+/* ---------- Labo : cluster ---------- */
+const rack = $('#rack'), say = $('#say');
+const nodes = [1, 2, 3].map(id => {
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'node'; el.setAttribute('aria-pressed', 'true');
+  el.innerHTML = `<span>Serveur ${id}<small>Actif</small></span><span class="pods" aria-hidden="true"></span>`;
+  rack.append(el);
+  const node = { id, el, up: true, box: el.lastChild, note: el.querySelector('small') };
+  el.onclick = () => power(node, !node.up);
+  return node;
+});
+const pods = Array.from({ length: 9 }, (_, i) => { const el = document.createElement('span'); el.className = 'pod'; return { el, node: nodes[i % 3], lost: false }; });
+pods.forEach(p => p.node.box.append(p.el));
+const load = n => pods.filter(p => p.node === n && !p.lost).length;
+let healing = 0;
+function move(p, n) {
+  const a = p.el.getBoundingClientRect();
+  p.node = n; p.lost = false; n.box.append(p.el); p.el.classList.remove('lost');
+  if (calm.matches) return;
+  const b = p.el.getBoundingClientRect();
+  p.el.animate([
+    { transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` },
+    { transform: `translate(${(a.left - b.left)*.45}px,${(a.top - b.top)*.45 - 34}px)`, offset: .5 },
+    { transform: 'none' }
+  ], { duration: 520, easing: 'cubic-bezier(.3,.7,.3,1)' });
+}
+function report(text) { const ok = pods.filter(p => !p.lost).length; say.textContent = `${ok} ${ok > 1 ? 'copies' : 'copie'} sur 9 en service. ${text}`; }
+// Comme un ordonnanceur : chaque copie perdue part sur le serveur actif le moins chargé
+function heal() {
+  clearTimeout(healing);
+  const p = pods.find(p => p.lost), up = nodes.filter(n => n.up);
+  if (!p) return report('Tout est rétabli, sans intervention.');
+  if (!up.length) return report('Plus aucun serveur : l’application est hors ligne.');
+  move(p, up.reduce((a, b) => load(b) < load(a) ? b : a));
+  healing = setTimeout(heal, 170);
+}
+function power(n, up) {
+  n.up = up; n.el.setAttribute('aria-pressed', up); n.note.textContent = up ? 'Actif' : 'En panne';
+  clearTimeout(healing);
+  if (!up) { pods.forEach(p => { if (p.node === n) { p.lost = true; p.el.classList.add('lost'); } }); strike(.5); }
+  if (pods.some(p => p.lost)) {
+    report(nodes.some(n => n.up) ? 'Reprise en cours…' : 'Plus aucun serveur : l’application est hors ligne.');
+    healing = setTimeout(heal, 900);
+  } else report(up ? `Serveur ${n.id} est revenu, prêt à prendre le relais.` : `Serveur ${n.id} était vide : rien à reprendre.`);
+}
+$('#reset').onclick = () => {
+  clearTimeout(healing);
+  nodes.forEach(n => { n.up = true; n.el.setAttribute('aria-pressed', 'true'); n.note.textContent = 'Actif'; });
+  pods.forEach((p, i) => { if (p.lost || p.node !== nodes[i % 3]) move(p, nodes[i % 3]); });
+  report('Trois serveurs en marche.');
 };
 
-/* ---------- Labo : respiration ---------- */
-const lung = $('#lung'), lt = $('#lungtxt'), bb = $('#breathe'); let timer = 0;
-function breathing(v) {
-  clearTimeout(timer); timer = 0;
-  bb.textContent = v ? 'Arrêter' : 'Commencer';
-  if (!v) { lung.className = 'lung'; lt.textContent = 'Prêt'; return; }
-  (function cycle(inhale) {
-    lung.className = 'lung ' + (inhale ? 'in' : 'out'); lt.textContent = inhale ? 'Inspire' : 'Expire';
-    timer = setTimeout(cycle, inhale ? 4000 : 6000, !inhale);
-  })(true);
+/* ---------- Labo : sous-réseaux ---------- */
+const ip = $('#ip'), cidr = $('#cidr'), bits = $('#bits');
+for (let o = 0; o < 4; o++) { const d = document.createElement('div'); d.innerHTML = '<i></i>'.repeat(8); bits.append(d); }
+const cells = [...bits.querySelectorAll('i')], dotted = n => [24, 16, 8, 0].map(s => n >>> s & 255).join('.');
+let lastCut = 24;
+function subnet() {
+  const c = +cidr.value; $('#cidrout').value = '/' + c;
+  const parts = ip.value.trim().split('.');
+  const ok = parts.length === 4 && parts.every(x => /^\d{1,3}$/.test(x) && +x < 256);
+  ip.setAttribute('aria-invalid', !ok);
+  $('#iperr').textContent = ok ? '' : 'Écris quatre nombres de 0 à 255, séparés par des points.';
+  if (!ok) return;
+  const a = parts.reduce((v, x) => (v << 8 | +x) >>> 0, 0), m = -1 << 32 - c >>> 0, net = (a & m) >>> 0, end = (net | ~m) >>> 0;
+  cells.forEach((e, i) => {
+    e.textContent = a >>> 31 - i & 1;
+    e.style.setProperty('--d', Math.min(Math.abs(i - lastCut), 12)*18 + 'ms');   // vague depuis l'ancienne coupure
+    e.classList.toggle('net', i < c);
+  });
+  lastCut = c;
+  const out = { net: dotted(net) + '/' + c, mask: dotted(m), hosts: (2**(32 - c) - 2).toLocaleString('fr-FR'), first: dotted(net + 1), last: dotted(end - 1), bcast: dotted(end) };
+  for (const k in out) $('#r-' + k).textContent = out[k];
 }
-bb.onclick = () => breathing(!timer);
+ip.oninput = cidr.oninput = subnet; subnet();
 
 /* ---------- Démarrage ---------- */
 const paint = () => { sand = getComputedStyle(document.documentElement).getPropertyValue('--sand'); if (px) draw(); };
