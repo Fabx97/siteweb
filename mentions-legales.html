@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mentions légales et confidentialité, fabvibe</title>
+<meta name="description" content="Qui publie fabvibe.fr, qui l’héberge, et ce que le site fait de tes données.">
+<meta name="theme-color" content="#f4552f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b0b16" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://fabvibe.fr/mentions-legales.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f4552f'/%3E%3Cpath d='M5 16q3.7-13 7.3 0t7.4 0 7.3 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --ink:#2b0b16;
+  --ink-soft:#66404a;
+  --ground:#f4552f;
+  --glow-a:#ffb02e;
+  --glow-b:#e2316d;
+  --sand:#fff4ee;
+  --fill:rgba(255,240,238,.91);
+  --fill-solid:#fff0ee;
+  --well-line:rgba(43,11,22,.18);
+  --well:rgba(43,11,22,.08);
+  --line:rgba(43,11,22,.55);
+  --rim:rgba(255,255,255,.95);
+  --rim-low:rgba(255,255,255,.25);
+  --shade:rgba(110,10,30,.28);
+  --solid:#2b0b16;
+  --on-solid:#fff0ee;
+  --r:32px;
+  --spring:cubic-bezier(.3,1.45,.5,1);
+  --out:cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#ffe9e4;
+  --ink-soft:#d3aaa9;
+  --ground:#2b0b16;
+  --glow-a:#8f2a18;
+  --glow-b:#6d1440;
+  --sand:#ff9d70;
+  --fill:rgba(62,21,34,.91);
+  --fill-solid:#3e1522;
+  --well-line:rgba(255,233,228,.2);
+  --well:rgba(255,233,228,.1);
+  --line:rgba(255,233,228,.55);
+  --rim:rgba(255,205,190,.7);
+  --rim-low:rgba(255,205,190,.12);
+  --shade:rgba(0,0,0,.45);
+  --solid:#ffb02e;
+  --on-solid:#2b0b16;
+}}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding:32px 0 96px;background:var(--ground);-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);overflow-x:clip}
+h1,h2,h3{font-family:Anybody,"Schibsted Grotesk",sans-serif;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.1rem);font-weight:800;font-stretch:115%;letter-spacing:-.02em}
+h3{font-size:1.4rem;font-weight:750;font-stretch:110%;letter-spacing:-.01em}
+p{max-width:58ch;text-wrap:pretty}
+.soft{color:var(--ink-soft)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.field{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 50vmax at 88% 8%,var(--glow-a),transparent 70%),
+    radial-gradient(70vmax 60vmax at 5% 95%,var(--glow-b),transparent 70%),
+    var(--ground)}
+
+/* Verre : le bord réfracte le décor, le centre reste opaque pour la lecture. */
+.glass{position:relative;isolation:isolate;border-radius:var(--r);
+  -webkit-backdrop-filter:blur(10px) saturate(1.5);
+  backdrop-filter:blur(10px) saturate(1.5);
+  box-shadow:0 18px 44px -16px var(--shade),0 2px 6px -2px var(--shade)}
+.glass::before{content:"";position:absolute;z-index:-1;inset:7px;border-radius:calc(var(--r) - 7px);background:var(--fill);box-shadow:0 0 9px 7px var(--fill);clip-path:inset(-7px round var(--r))}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1.5px;
+  background:conic-gradient(from var(--a,-50deg),var(--rim),var(--rim-low) 25%,var(--rim-low) 40%,var(--rim) 52%,var(--rim-low) 70%,var(--rim));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--on-solid)}
+  :root{--fill:#fff0ee;--ink-soft:var(--ink)}
+}
+@media (prefers-reduced-transparency:reduce) and (prefers-color-scheme:dark),(prefers-contrast:more) and (prefers-color-scheme:dark){
+  .glass{background:#3e1522}:root{--fill:#3e1522}
+}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:25px;border:2px solid var(--solid);background:var(--solid);color:var(--on-solid);font:650 1.0625rem/1 "Schibsted Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .4s var(--spring)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{transform:scale(1.035)}
+.btn:active{transform:scale(.95);transition-duration:.08s}
+main{width:min(780px,100% - 32px);margin:clamp(20px,6vh,72px) auto;padding:clamp(28px,6vw,60px)}
+h1{font-size:clamp(1.5rem,.95rem + 3.4vw,3.1rem);font-weight:800;font-stretch:115%;letter-spacing:-.02em}
+h2{font-size:1.4rem;font-weight:750;font-stretch:110%;letter-spacing:-.01em;margin:38px 0 10px}
+main p+p{margin-top:12px}
+main p a{color:var(--ink);font-weight:650;text-underline-offset:4px;text-decoration-thickness:2px}
+main p a:hover{text-decoration-thickness:4px}
+.btn{margin-top:40px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="field"></div>
+<main class="glass">
+  <h1>Mentions légales et confidentialité</h1>
+
+  <h2>Qui publie ce site</h2>
+  <p>Fabyo Vintam. fabvibe.fr est un site personnel, sans activité commerciale.</p>
+  <p>Pour me joindre : <a href="https://www.linkedin.com/in/fabyo-vintam-7ab3b939a">écris-moi sur LinkedIn</a>.</p>
+
+  <h2>Qui l’héberge</h2>
+  <p>GitHub, Inc., avec son service GitHub Pages.<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  <p><a href="https://support.github.com/contact">Contacter GitHub</a></p>
+
+  <h2>Tes données</h2>
+  <p>Je ne collecte rien sur toi. Ce site n’utilise ni cookie, ni outil de statistiques, ni formulaire d’envoi. Ce que tu saisis dans le Labo reste dans ton navigateur.</p>
+  <p>GitHub peut enregistrer l’adresse IP des visiteurs pour assurer la sécurité de son service. Ces données sont traitées par GitHub, notamment aux États-Unis, et je n’y ai pas accès. Le détail est dans <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>.</p>
+  <p>Les liens vers LinkedIn et GitHub mènent à des sites qui ont leurs propres règles.</p>
+
+  <h2>Tes droits</h2>
+  <p>Si une information de ce site te concerne et que tu veux la consulter, la corriger ou la faire retirer, écris-moi. Tu peux aussi adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+
+  <a class="btn" href="./">Revenir au site</a>
+</main>
+</body>
+</html>
